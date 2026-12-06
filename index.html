@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHRISTMAS WORLD — Sehrli Yangi Yil Dunyosi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-frost">
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge" aria-hidden="true">❄️🎄🎅</span>
+      <div>
+        <div class="brand-title">CHRISTMAS WORLD</div>
+        <div class="brand-sub">Muzdek Ko‘k • Oq • Kumush • v1</div>
+      </div>
+    </div>
+
+    <div class="topbar-controls">
+      <button type="button" id="soundToggleBtn" class="btn btn-ghost">🔊 Ovoz: Tayyor</button>
+      <button type="button" id="snowToggleBtn" class="btn btn-ghost">❄️ Qor: Yoqilgan</button>
+      <button type="button" id="dailyBonusBtn" class="btn btn-accent">🎁 Kunlik Bonus</button>
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="profile-card" id="userCard">
+        <div class="avatar-box" id="userAvatar">🎅</div>
+        <div class="profile-meta">
+          <div class="profile-name" id="userName">Mehmon (SnowGuest)</div>
+          <div class="profile-rank" id="userRank">Beginner • Level 1</div>
+          <div class="stats-row">
+            <span class="pill" id="xpStat">⭐ 150 XP</span>
+            <span class="pill" id="gemStat">💎 25 Olmos</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="navMenu" aria-label="Sayt bo‘limlari">
+        <button type="button" class="nav-item active" data-section="home">🏠 Bosh sahifa</button>
+        <button type="button" class="nav-item" data-section="profile">👤 Profilim</button>
+        <button type="button" class="nav-item" data-section="tree">🎄 Mening archam</button>
+        <button type="button" class="nav-item" data-section="friends">👥 Do‘stlar &amp; XP</button>
+        <button type="button" class="nav-item" data-section="games">🎮 Mini-o‘yinlar</button>
+        <button type="button" class="nav-item" data-section="quests">🏆 Vazifalar</button>
+        <button type="button" class="nav-item" data-section="comments">🌍 Umumiy izohlar</button>
+        <button type="button" class="nav-item" data-section="shop">🎁 Sovg‘alar do‘koni</button>
+        <button type="button" class="nav-item" data-section="leaderboard">🏅 Reyting jadvali</button>
+        <button type="button" class="nav-item" data-section="settings">⚙️ Sozlamalar</button>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <!-- 1. BOSH SAHIFA -->
+      <section id="section-home" class="page-section active">
+        <div class="hero-card">
+          <div class="hero-text">
+            <span class="tag">🎅 Qorbobo kutib olmoqda</span>
+            <h1>Xush kelibsiz, CHRISTMAS WORLD olamiga!</h1>
+            <p id="santaMessage">
+              “Salom, do‘stim! Sehrli qish olamiga kirganing bilan tabriklayman. Archani bezat, vazifalarni bajar, XP va olmos yig‘ hamda do‘stlaring bilan bayram kayfiyatini ulash!”
+            </p>
+            <div class="hero-actions">
+              <button type="button" id="nextSantaMsgBtn" class="btn btn-primary">🎅 Qorbobo xabari</button>
+              <button type="button" id="jumpTreeBtn" class="btn btn-secondary">🎄 Archamga o‘tish</button>
+            </div>
+          </div>
+
+          <div class="countdown-box">
+            <div class="countdown-label">⏳ Yangi yilgacha teskari sanoq</div>
+            <div class="countdown-grid" id="countdownTimer">
+              <div class="time-cell"><strong id="cdDays">00</strong><span>Kun</span></div>
+              <div class="time-cell"><strong id="cdHours">00</strong><span>Soat</span></div>
+              <div class="time-cell"><strong id="cdMins">00</strong><span>Daqiqa</span></div>
+              <div class="time-cell"><strong id="cdSecs">00</strong><span>Soniya</span></div>
+            </div>
+            <div class="countdown-note" id="eventBanner">🎉 Faol tadbir: Eng chiroyli archa tanlovi</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h2>🎄 Markaziy Archa Preview</h2>
+            <div class="tree-stage compact" id="homeTreePreview">
+              <div class="tree-star" id="homeStar">⭐</div>
+              <div class="tree-body" id="homeTreeVisual">🌲</div>
+              <div class="tree-gifts" id="homeTreeGifts">🎁</div>
+            </div>
+            <p class="muted" id="homeTreeSummary">Level 1 • 0 ta bezak taqilgan</p>
+          </div>
+
+          <div class="card">
+            <h2>🌍 So‘nggi izohlar lentasi</h2>
+            <div id="homeRecentComments" class="stack-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. PROFILIM -->
+      <section id="section-profile" class="page-section">
+        <div class="card">
+          <h2>👤 Shaxsiy Profil</h2>
+          <form id="profileForm" class="form-grid">
+            <label>
+              Ism va familiya
+              <input type="text" id="inputFullName" placeholder="Masalan: Aziza Karimova" required />
+            </label>
+            <label>
+              Noyob login
+              <input type="text" id="inputHandle" placeholder="Masalan: SnowKing2026" required />
+            </label>
+            <label>
+              Avatar (emoji yoki rasm URL)
+              <input type="text" id="inputAvatar" placeholder="🎅 yoki https://..." />
+            </label>
+            <label>
+              Unvon
+              <select id="inputTitle">
+                <option value="Archa ustasi">🎄 Archa ustasi</option>
+                <option value="Qor qiroli">❄️ Qor qiroli</option>
+                <option value="Santa yordamchisi">🎅 Santa yordamchisi</option>
+                <option value="Olmos ovchisi">💎 Olmos ovchisi</option>
+              </select>
+            </label>
+            <label class="full-span">
+              Foydalanuvchi haqida ma'lumot
+              <textarea id="inputBio" rows="3" placeholder="Yangi yil haqida fikrlaringiz..."></textarea>
+            </label>
+            <div class="full-span">
+              <button type="submit" class="btn btn-primary">💾 Profilni saqlash (+20 XP)</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- 3. MENING ARCHAM -->
+      <section id="section-tree" class="page-section">
+        <div class="grid-2">
+          <div class="card">
+            <h2>🎄 Mening Yangi Yil Archam</h2>
+            <div class="tree-stage" id="mainTreeStage">
+              <div class="tree-star" id="mainStar">⭐</div>
+              <div class="tree-ornaments" id="mainOrnaments"></div>
+              <div class="tree-body" id="mainTreeVisual">🌲</div>
+              <div class="tree-gifts" id="mainTreeGifts">🎁</div>
+            </div>
+            <div class="tree-meta">
+              <span id="treeLevelLabel">Level 1 (Beginner)</span>
+              <span id="treeXpProgressText">150 / 250 XP</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="xpProgressBar" style="width: 60%;"></div>
+            </div>
+            <div class="hero-actions" style="margin-top: 14px;">
+              <button type="button" id="levelUpTreeBtn" class="btn btn-accent">⬆️ Level oshirish (100 XP)</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>✨ Archa bezaklari</h2>
+            <p class="muted">Bezaklarni bosib archani bezating — har bir bezash uchun XP olasiz!</p>
+            <div class="decor-list" id="decorList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. DO'STLAR & XP SOVG'A -->
+      <section id="section-friends" class="page-section">
+        <div class="grid-2">
+          <div class="card">
+            <h2>👥 Do‘stlar ro‘yxati</h2>
+            <div id="friendsList" class="stack-list"></div>
+          </div>
+
+          <div class="card">
+            <h2>🎁 Do‘stga XP sovg‘a qilish</h2>
+            <p class="muted">Kunlik chegara yo‘q — faqat o‘zingizdagi mavjud XP doirasida yubora olasiz.</p>
+            <form id="giftXpForm" class="form-stack">
+              <label>
+                Do‘stni tanlang
+                <select id="giftFriendSelect"></select>
+              </label>
+              <label>
+                Yuboriladigan XP miqdori
+                <input type="number" id="giftXpAmount" min="1" value="25" required />
+              </label>
+              <button type="submit" class="btn btn-primary">🎁 XP yuborish</button>
+            </form>
+            <h3 style="margin-top: 18px;">📜 Sovg‘a tarixi</h3>
+            <div id="giftHistoryList" class="stack-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. MINI-O'YINLAR -->
+      <section id="section-games" class="page-section">
+        <div class="grid-2">
+          <div class="card">
+            <h2>❄️ Qor parchalarini yig‘ish</h2>
+            <p class="muted">10 soniya ichida iloji boricha ko‘proq qor parchasini bosing!</p>
+            <div class="game-hud">
+              <span>Ball: <strong id="snowGameScore">0</strong></span>
+              <span>Vaqt: <strong id="snowGameTime">10s</strong></span>
+            </div>
+            <button type="button" id="startSnowGameBtn" class="btn btn-primary">▶️ O‘yinni boshlash</button>
+            <button type="button" id="catchSnowBtn" class="btn btn-accent" disabled>❄️ Qor ushlash (+1)</button>
+          </div>
+
+          <div class="card">
+            <h2>🧩 Yangi yil topishmog‘i</h2>
+            <p id="riddleQuestion">Savol: Qishda paydo bo‘ladi, bahorda eriydi — u nima?</p>
+            <div class="form-stack">
+              <input type="text" id="riddleAnswerInput" placeholder="Javobni yozing (masalan: qor)" />
+              <button type="button" id="checkRiddleBtn" class="btn btn-secondary">✅ Javobni tekshirish (+30 XP)</button>
+            </div>
+            <p class="muted" id="riddleFeedback" style="margin-top: 10px;"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. VAZIFALAR -->
+      <section id="section-quests" class="page-section">
+        <div class="card">
+          <h2>🏆 Vazifalar va yutuqlar</h2>
+          <div id="questsList" class="stack-list"></div>
+        </div>
+      </section>
+
+      <!-- 7. UMUMIY IZOHLAR -->
+      <section id="section-comments" class="page-section">
+        <div class="card">
+          <h2>🌍 Umumiy izohlar</h2>
+          <form id="commentForm" class="form-stack">
+            <textarea id="commentInput" rows="3" placeholder="Yangi yil tilagi yoki izoh yozing..." required></textarea>
+            <button type="submit" class="btn btn-primary">💬 Izoh qoldirish (+15 XP)</button>
+          </form>
+          <div id="commentsList" class="stack-list" style="margin-top: 18px;"></div>
+        </div>
+      </section>
+
+      <!-- 8. SOVG'ALAR DO'KONI -->
+      <section id="section-shop" class="page-section">
+        <div class="card">
+          <h2>🎁 Sovg‘alar do‘koni</h2>
+          <p class="muted">XP yoki Olmos evaziga sovg‘alar va bezaklar oling.</p>
+          <div id="shopList" class="grid-2"></div>
+        </div>
+      </section>
+
+      <!-- 9. REYTING JADVALI -->
+      <section id="section-leaderboard" class="page-section">
+        <div class="card">
+          <h2>🏅 Reyting jadvali (Eng ko‘p XP)</h2>
+          <div id="leaderboardList" class="stack-list"></div>
+        </div>
+      </section>
+
+      <!-- 10. SOZLAMALAR -->
+      <section id="section-settings" class="page-section">
+        <div class="card">
+          <h2>⚙️ Sozlamalar</h2>
+          <div class="form-grid">
+            <label>
+              Dizayn rejimi
+              <select id="themeSelect">
+                <option value="theme-frost">❄️ Muzdek ko‘k + oq + kumush</option>
+                <option value="theme-night">🌙 Sehrli tungi rejim</option>
+                <option value="theme-festive">🎄 Bayramona rejim</option>
+              </select>
+            </label>
+            <label>
+              Til
+              <select id="langSelect">
+                <option value="uz">🇺🇿 O‘zbekcha</option>
+                <option value="ru">🇷🇺 Русский</option>
+                <option value="en">🇬🇧 English</option>
+              </select>
+            </label>
+          </div>
+          <div class="hero-actions" style="margin-top: 16px;">
+            <button type="button" id="resetProgressBtn" class="btn btn-danger">🔄 Ma'lumotlarni boshidan boshlash</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
+<div class="card" id="authCard" style="margin-bottom: 18px;">
+  <h2>🔐 Akkaunt: Kirish va Ro‘yxatdan o‘tish</h2>
+  <p class="muted" id="authStatusText">Hozircha mehmon rejimida ishlayapsiz.</p>
+
+  <div class="form-grid" style="margin-top: 12px;">
+    <label>
+      Email manzil
+      <input type="email" id="authEmail" placeholder="ism@example.com" required />
+    </label>
+    <label>
+      Parol (kamida 6 belgi)
+      <input type="password" id="authPassword" placeholder="••••••••" required />
+    </label>
+  </div>
+
+  <div class="hero-actions">
+    <button type="button" id="signUpBtn" class="btn btn-primary">📝 Ro‘yxatdan o‘tish</button>
+    <button type="button" id="signInBtn" class="btn btn-secondary">🔑 Kirish</button>
+    <button type="button" id="signOutBtn" class="btn btn-danger">🚪 Chiqish</button>
+  </div>
+</div>
